@@ -9,6 +9,8 @@
 # system headers are others, so everything rebuilds), the submodules whose commits moved are updated in place and ninja
 # rebuilds what changed.
 #
+# It also runs by hand: the Actions tab, CI, Run workflow (workflow_dispatch), on the branch chosen there.
+#
 # turok-engine's CI calls this too (workflow_call, engine-ref): it builds this repo's main with lib/turok-engine at the
 # engine's commit. That run is the engine's, in its cache, so its cache keys name the game and the engine commit.
 name: CI
@@ -17,6 +19,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
   workflow_call:
     inputs:
       engine-ref:
